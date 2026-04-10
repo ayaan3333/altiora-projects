@@ -96,9 +96,9 @@ const Footer = () => {
                 <Phone className="w-4 h-4 text-altiora-gold shrink-0" />
                 <span>+91 XXXXX XXXXX</span>
               </a>
-              <a href="mailto:info@altioraprojects.com" className="flex items-center gap-3 text-sm text-blue-100/55 hover:text-altiora-gold transition-colors">
+              <a href="mailto:altioraprojectsllp@gmail.com" className="flex items-center gap-3 text-sm text-blue-100/55 hover:text-altiora-gold transition-colors">
                 <Mail className="w-4 h-4 text-altiora-gold shrink-0" />
-                <span className="break-all">info@altioraprojects.com</span>
+                <span className="break-all">altioraprojectsllp@gmail.com</span>
               </a>
             </div>
 

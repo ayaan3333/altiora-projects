@@ -35,7 +35,7 @@ const Contact = () => {
     } catch (error) {
       setStatus({ 
         type: 'error', 
-        message: error.response?.data?.errors?.[0]?.msg || 'Failed to send message. Please try again.' 
+        message: error.response?.data?.issues?.[0]?.message || 'Failed to send message. Please try again.' 
       });
     } finally {
       setIsSubmitting(false);
@@ -56,7 +56,7 @@ const Contact = () => {
     {
       icon: Mail,
       title: 'Email',
-      details: ['info@altioraprojects.com', 'careers@altioraprojects.com']
+      details: ['altioraprojectsllp@gmail.com']
     },
     {
       icon: Clock,

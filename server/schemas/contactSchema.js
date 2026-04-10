@@ -27,7 +27,7 @@ const contactSchema = z.object({
     .or(z.literal('')),
   message: z
     .string()
-    .min(10, 'Message must be at least 10 characters')
+    .min(3, 'Message must be at least 3 characters')
     .max(5000, 'Message too long')
     .trim(),
 });
