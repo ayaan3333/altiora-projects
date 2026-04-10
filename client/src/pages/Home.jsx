@@ -8,6 +8,7 @@ import ProjectCard from '../components/ui/ProjectCard';
 import Loader from '../components/ui/Loader';
 import BuildingSequence from '../components/ui/BuildingSequence';
 import DesignerCard from '../components/ui/DesignerCard';
+import ServiceSlider from '../components/ui/ServiceSlider';
 import { projectService } from '../api';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -82,27 +83,32 @@ const Home = () => {
       {/* ── Cinematic Building Hero ── */}
       <BuildingSequence />
 
-      {/* Services Section */}
-      <section className="gsap-section section-padding relative bg-altiora-light z-10">
-        <div className="container-custom">
-          <SectionHeader 
-            title="Our Core Expertise" 
+      {/* ─── Services Slider ─────────────────────────────────────────────── */}
+      <section className="gsap-section section-padding relative bg-altiora-navy overflow-hidden">
+        {/* Glossy background glow blobs */}
+        <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-altiora-cobalt/20 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none" />
+        <div className="absolute top-1/2 right-1/4 w-72 h-72 bg-altiora-gold/10 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none" />
+
+        <div className="container-custom relative z-10">
+          <SectionHeader
+            title="Our Core Expertise"
             subtitle="Delivering excellence across multiple domains of infrastructure and construction management."
+            light
           />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-            {services.map((service, idx) => (
-              <ServiceCard key={idx} index={idx} {...service} />
-            ))}
-          </div>
-          <div className="text-center mt-16">
-            <Link to="/services">
-              <Button variant="secondary" className="group rounded-full bg-white shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 px-8">
-                View All Services <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-2 transition-transform duration-300" />
-              </Button>
-            </Link>
-          </div>
+        </div>
+
+        {/* Slider track — infinite duplicate trick */}
+        <ServiceSlider services={services} />
+
+        <div className="text-center mt-12 relative z-10">
+          <Link to="/services">
+            <Button variant="secondary" className="group rounded-full bg-white/10 backdrop-blur border border-white/20 text-white hover:bg-altiora-gold hover:text-altiora-navy hover:border-altiora-gold shadow-xl hover:shadow-altiora-gold/30 transition-all duration-300 px-8">
+              View All Services <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-2 transition-transform duration-300" />
+            </Button>
+          </Link>
         </div>
       </section>
+
 
       {/* Why Choose Us */}
       <section className="gsap-section section-padding relative bg-altiora-dark text-white overflow-hidden">
@@ -195,6 +201,9 @@ const Home = () => {
         </div>
       </section>
 
+      {/* ── Designer Card — between projects & CTA ── */}
+      <DesignerCard />
+
       {/* Premium CTA Section */}
       <section className="gsap-section relative py-24 text-center overflow-hidden bg-altiora-navy">
         {/* Glow */}
@@ -213,8 +222,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Designer Credit Section */}
-      <DesignerCard />
     </div>
   );
 };
