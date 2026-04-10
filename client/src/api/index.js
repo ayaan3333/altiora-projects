@@ -2,8 +2,10 @@ import axios from 'axios';
 import { auth } from '../config/firebase';
 
 // Base API instance
+// In dev:  Vite proxies /api → localhost:5000 (see vite.config.js)
+// In prod: VITE_API_URL is set to the full Render backend URL in Vercel dashboard
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: import.meta.env.VITE_API_URL ?? '/api',
 });
 
 /**

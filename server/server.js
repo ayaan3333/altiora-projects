@@ -19,10 +19,12 @@ const PORT = process.env.PORT || 5000;
 app.use(helmet({ crossOriginResourcePolicy: false }));
 
 // ── CORS ──────────────────────────────────────────────────────────────────────
+const allowedOrigins = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(',')
+  : true; // Allow all in dev
+
 app.use(cors({
-  origin: process.env.NODE_ENV === 'production'
-    ? ['https://altioraprojects.com'] // tighten in production
-    : true,
+  origin: allowedOrigins,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));
@@ -71,6 +73,12 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Something went wrong.', details: err.message });
 });
 
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-});
+// Conditionally listen if run directly (e.g. nodemon server.js)
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on port ${PORT}`);
+  });
+}
+
+// Export the Express app for Firebase Functions
+module.exports = app;
